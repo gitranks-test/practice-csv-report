@@ -20,6 +20,18 @@ describe('buildReport', () => {
     });
   });
 
+  it('leaves a cell that is not a number out of the totals, and still counts its row', () => {
+    const withWord = parseCsv('region,amount\nnorth,10\nnorth,n/a\nsouth,5\n');
+    assert.deepEqual(buildReport(withWord, { groupBy: 'region', sum: ['amount'] }), {
+      columns: ['region', 'count', 'amount'],
+      lines: [
+        ['north', '2', '10'],
+        ['south', '1', '5'],
+      ],
+      total: ['total', '3', '15'],
+    });
+  });
+
   it('sorts by the name of the group, both ways', () => {
     const namesBy = (sort: string) => buildReport(table, { groupBy: 'region', sort }).lines.map(([name]) => name);
     assert.deepEqual(namesBy('region'), ['east', 'north', 'south']);
