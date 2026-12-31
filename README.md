@@ -27,7 +27,7 @@ It needs Node.js 22.18 or newer, which runs TypeScript as it is, and has no depe
 | `--format <name>` | `text` (the default), `markdown` or `csv` |
 | `--delimiter <character>` | What separates the cells of the file. A comma by default |
 
-A blank cell in a summed column counts as nothing. Totals are rounded to two decimal places.
+A cell in a summed column that is blank or not a number counts as nothing. Totals are rounded to two decimal places.
 
 From code:
 

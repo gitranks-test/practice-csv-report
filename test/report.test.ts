@@ -20,6 +20,16 @@ describe('buildReport', () => {
     });
   });
 
+  it('counts a cell that is not a number as nothing, and still counts its row', () => {
+    const withWord = parseCsv('region,amount\nnorth,10\nnorth,n/a\nsouth,5\n');
+    const { lines, total } = buildReport(withWord, { groupBy: 'region', sum: ['amount'] });
+    assert.deepEqual(lines, [
+      ['north', '2', '10'],
+      ['south', '1', '5'],
+    ]);
+    assert.deepEqual(total, ['total', '3', '15']);
+  });
+
   it('sorts by the name of the group, both ways', () => {
     const namesBy = (sort: string) => buildReport(table, { groupBy: 'region', sort }).lines.map(([name]) => name);
     assert.deepEqual(namesBy('region'), ['east', 'north', 'south']);

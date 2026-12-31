@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fixed: totals are rounded to two decimal places, so `2.125 + 10.25` is shown as `12.38` and not as `12.375`.
+- Fixed: a cell that is not a number, such as `n/a`, counts as nothing in a sum and no longer turns the totals into `NaN`.
 
 ## 0.2.0
 
